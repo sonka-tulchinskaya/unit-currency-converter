@@ -15,6 +15,41 @@ while (true)
     if (choice == "0") break;
 
     // ПУНКТЫ МЕНЮ
-
+    if (choice == "1")
+    {
+        try
+        {
+            Console.Write("Число: ");
+            double value = double.Parse(Console.ReadLine());
+            Console.Write("Из (m, km, mi): ");
+            string fromUnit = Console.ReadLine();
+            Console.Write("В (m, km, mi): ");
+            string toUnit = Console.ReadLine();
+            Console.WriteLine("Результат: " + LengthConverter.ConvertLength(value, fromUnit, toUnit));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Ошибка: " + ex.Message);
+        }
+        continue;
+    }
+    if (choice == "2")
+    {
+        try
+        {
+            Console.Write("Температура: ");
+            double value = double.Parse(Console.ReadLine());
+            Console.Write("Из (c, f, k): ");
+            string fromUnit = Console.ReadLine();
+            Console.Write("В (c, f, k): ");
+            string toUnit = Console.ReadLine();
+            Console.WriteLine("Результат: " + TemperatureConverter.ConvertTemperature(value, fromUnit, toUnit));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Ошибка: " + ex.Message);
+        }
+        continue;
+    }
     Console.WriteLine("Этот пункт пока не готов.");
 }
